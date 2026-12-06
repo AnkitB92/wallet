@@ -34,6 +34,23 @@ describe("wallet HTTP API", () => {
     expect(Object.keys(response.body.error).sort()).toEqual(["code", "message"]);
   }
 
+  it("returns informational API details from the root endpoint", async () => {
+    const response = await request(app).get("/").expect(200);
+
+    expect(response.body).toEqual({
+      name: "SafeAI Wallet API",
+      status: "running",
+      version: "1.0.0",
+      message: "Welcome to the SafeAI Wallet API.",
+      endpoints: {
+        createAccount: "POST /accounts",
+        getBalance: "GET /accounts/:accountId/balance",
+        deposit: "POST /accounts/:accountId/deposits",
+        transfer: "POST /transfers",
+      },
+    });
+  });
+
   it("creates an account and retrieves its zero balance", async () => {
     const account = await createAccount();
 
